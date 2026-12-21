@@ -131,19 +131,34 @@ nav .primary:hover{background:#202028}
 #staking #holdStatus{color:#99e5d7}
 #staking code{font-size:11px;overflow-wrap:anywhere}
 #staking summary{cursor:pointer;font-size:13px;color:#bdaeff}
+#staking .stakePick{display:flex;align-items:center;gap:8px;background:#100f1a88;border:1px solid #b9a6ff40;padding:6px 8px 6px 14px;border-radius:14px}
+#staking .stakePick input{width:100%;min-width:0;background:transparent;border:0;color:inherit;font:16px monospace;padding:8px 0}
+#staking .stakePick button{border-radius:10px;background:#b8a0ff20;color:#ded4ff}
+#staking .stakePick button:disabled{opacity:.45}
+#staking .stakeTrack{height:5px;background:#ffffff15;border-radius:6px;overflow:hidden;margin:6px 0 12px}
+#staking .stakeTrack div{height:100%;background:linear-gradient(90deg,#a884ff,#82f4d2);transition:width .3s}
+#staking #stakeLog{margin:8px 0 16px;font:12px/1.7 monospace;overflow-wrap:anywhere}
+#staking #stakeLog div{padding:8px 0;border-bottom:1px solid #ffffff12}
+#staking details{margin-top:14px}
 #staking [hidden]{display:none}
 @media(max-width:480px){#staking .statsHold{grid-template-columns:1fr 1fr}#staking .statsHold div:first-child{grid-column:span 2}}
 </style>
 <section id="staking">
-<div class="row"><h2><img src="/mark.svg?v=2" width="25" alt="">Soft staking</h2><small>Solana / Mainnet</small></div>
-<p>Keep your tokens in your wallet. Check in once per UTC day with at least one token to collect one loyalty point.</p>
+<div class="row"><h2><img src="/mark.svg?v=2" width="25" alt="">Consensus · Soft staking</h2><small>Solana / Mainnet</small></div>
+<p>Choose how much Consensus to track. Keep it in your wallet and check in once per UTC day for one loyalty point.</p>
 <div class="statsHold"><div><small>Wallet balance</small><output id="held">—</output></div><div><small>Points</small><output id="loyalty">—</output></div><div><small>Day streak</small><output id="streakDays">—</output></div></div>
+<div id="stakeControls" hidden>
+<label for="stakeAmount"><small>Soft stake · Minimum 1 Consensus</small></label>
+<div class="stakePick"><input id="stakeAmount" inputmode="decimal" maxlength="18" autocomplete="off" value="1"><button id="halfStake" type="button">50%</button><button id="maxStake" type="button">Max</button></div>
+<p id="stakeProgress"></p><div class="stakeTrack" aria-hidden="true"><div id="stakeFill"></div></div>
+</div>
 <div class="row"><button class="primary" id="joinHold">Connect wallet</button><button id="leaveHold" hidden>Stop staking</button></div>
 <p id="holdStatus" role="status"></p>
+<details id="stakeHistory" hidden><summary>Check-in history</summary><div id="stakeLog"></div></details>
 <p>Points stay in this browser and have no cash value. No lockup or token payouts.</p>
-<details><summary>Mint and staking rules</summary><code>EDrbsPFbkrwCizdh4KpdTA9LQzGmbw9GEdkGqzBsqj2Q</code><p>Only your finalized balance at check-in counts. Miss a day and the streak resets. Stopping keeps your points. Clearing site data deletes your record.</p></details>
+<details><summary>Mint and staking rules</summary><code>EDrbsPFbkrwCizdh4KpdTA9LQzGmbw9GEdkGqzBsqj2Q</code><p>Your finalized wallet balance must cover your selection. One point per day regardless of amount. You can change the amount at your next check-in. Miss a day and the streak resets. Stopping keeps your points. Clearing site data deletes your record.</p></details>
 </section>
-<script defer src="/staking.js"></script>
+<script defer src="/staking.js?v=2"></script>
 <section id="start" class="micro">
 <div class="barhead"><h2>Execution paths</h2><a href="/compute.html">Studio ↗</a></div>
 <div class="paths">

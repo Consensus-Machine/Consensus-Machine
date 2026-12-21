@@ -13,3 +13,13 @@ Open /compute.html. Three local workers use temporary P-256 keys. Each signs a S
 The proof page is isolated with COOP and COEP. It uses o1js, not Solana execution, to prove a salted square commitment or verify two such proofs recursively. Allow several minutes. Proofs do not attest to arbitrary workloads. Use test data only for the experimental cryptography tools.
 
 Technology marks come from Simple Icons and belong to their respective owners. They indicate software used by this project, not endorsement.
+
+## Consensus soft staking
+
+[Open the staking panel](https://consensusmachine.online/#staking) and connect a Solana wallet holding mint `EDrbsPFbkrwCizdh4KpdTA9LQzGmbw9GEdkGqzBsqj2Q`. Enter a custom amount (minimum 1, up to six decimal places) or choose 50% or Max. Start soft staking and check in daily. Each check-in tests your finalized balance at that moment. Tokens stay transferable and the site requests no transfer or delegation.
+
+One point per UTC day, independent of amount. Missing a day resets the streak. Milestones at 7 and 30 days are visual only. Stopping keeps your points. The latest 30 check-ins include the selected amount, UTC date and Solana slot. Earlier point totals and streaks are retained without reconstructing historical balances.
+
+Records are local to this browser, origin and wallet. They are editable and unsuitable for paying rewards or proving continuous ownership. Clearing site data removes the records. There is no yield or token distribution.
+
+Run `node --test staking.test.cjs` to exercise balance limits, wallet switching, duplicate check-ins and streaks.
