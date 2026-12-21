@@ -1,0 +1,48 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/compute.css"><link rel="stylesheet" href="/glass.css"><title>Recursive Proofs | Consensus Machine</title>
+<meta name="description" content="Explore private square commitments and recursive zero-knowledge proofs in your browser.">
+<meta name="theme-color" content="#09090f">
+<link rel="canonical" href="https://consensusmachine.online/proof.html">
+<link rel="icon" type="image/svg+xml" href="/mark.svg?v=2">
+<link rel="apple-touch-icon" href="/touch.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Consensus Machine">
+<meta property="og:url" content="https://consensusmachine.online/proof.html">
+<meta property="og:title" content="Recursive Proofs | Consensus Machine">
+<meta property="og:description" content="Explore private square commitments and recursive zero-knowledge proofs in your browser.">
+<meta property="og:image" content="https://consensusmachine.online/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Consensus Machine | Six violet facets surrounding a mint core">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Recursive Proofs | Consensus Machine">
+<meta name="twitter:description" content="Explore private square commitments and recursive zero-knowledge proofs in your browser.">
+<meta name="twitter:image" content="https://consensusmachine.online/social.png">
+<script defer src="/wallet-picker.js"></script></head><body><header><a class="logo" href="/"><img src="/mark.svg?v=2" alt="">CONSENSUS MACHINE</a><a class="logo" href="/compute.html">Protocol studio</a><button id="connect">Connect wallet</button></header><main><div class="eyeline">o1js / Kimchi · Local prover</div><h1>Recursive <em>proofs</em></h1><section><h2>Private square commitments</h2><p>Prove knowledge of a private input and salt behind a Poseidon commitment to its square. Recursive mode verifies two leaf proofs in a circuit and commits to their ordered outputs. This fixed circuit does not certify arbitrary tensor runs.</p><p>Desktop recommended. Compiling and proving can take several minutes and substantial memory. Keep this tab open.</p>
+<div class="controls"><label>Private input A<input type="number" value="7" id="a"></label><label>Private input B<input type="number" value="11" id="b"></label></div>
+<button id="single">Prove A</button> <button class="act" id="merge">Aggregate A + B proofs</button> <button id="stop">Stop</button>
+<label>Verify a saved proof against this circuit<input type="file" id="file" accept=".json"></label><pre id="info" role="status">Ready</pre><a id="download" hidden download="square-proof.json">Download proof ↓</a></section><a href="/compute.html#privacy">← Cryptography</a></main>
+<script>
+const el=id=>document.getElementById(id)
+let worker,busy=false
+function statusText(t){el('info').textContent=t}
+function run(data){
+ if(busy)return
+ if(!crossOriginIsolated||!window.SharedArrayBuffer)return statusText('Isolated worker support required. Open this page directly in a current desktop browser.')
+ if(data.values?.some(x=>!Number.isSafeInteger(x)))return statusText('Enter integers within the safe number range.')
+ busy=true;el('download').hidden=true;statusText('Starting proof worker…')
+ worker??=new Worker('/zk-worker.js',{type:'module'})
+ worker.onerror=e=>{busy=false;worker.terminate();worker=null;statusText(e.message||'Worker failed. Check browser memory and reload.')}
+ worker.onmessage=({data:d})=>{
+ if(typeof d==='string')return statusText(d)
+ busy=false
+ if(d.error)return statusText(d.error)
+ statusText('Verified · public commitment '+d.output)
+ if(d.proof){const a=el('download');URL.revokeObjectURL(a.href);a.href=URL.createObjectURL(new Blob([JSON.stringify(d.proof)],{type:'application/json'}));a.hidden=false}
+ }
+ worker.postMessage(data)
+}
+el('stop').onclick=()=>{worker?.terminate();worker=null;busy=false;statusText('Stopped')}
+el('single').onclick=()=>run({values:[el('a').valueAsNumber]})
+el('merge').onclick=()=>run({values:[el('a').valueAsNumber,el('b').valueAsNumber]})
+el('file').onchange=async e=>{try{const f=e.target.files[0];if(f.size>1000000)throw Error();const proof=JSON.parse(await f.text());if(!proof?.proof)throw Error();run({proof})}catch{statusText('Invalid proof file')}}
+</script></body></html>

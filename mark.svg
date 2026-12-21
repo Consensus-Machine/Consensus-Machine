@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+<path transform="rotate(0 32 32)" fill="#e2d9ff" d="M28 22 18 5 32 1 46 5 36 22Z"/>
+<path transform="rotate(60 32 32)" fill="#c1adff" d="M28 22 18 5 32 1 46 5 36 22Z"/>
+<path transform="rotate(120 32 32)" fill="#9975ff" d="M28 22 18 5 32 1 46 5 36 22Z"/>
+<path transform="rotate(180 32 32)" fill="#805af3" d="M28 22 18 5 32 1 46 5 36 22Z"/>
+<path transform="rotate(240 32 32)" fill="#a38aff" d="M28 22 18 5 32 1 46 5 36 22Z"/>
+<path transform="rotate(300 32 32)" fill="#bfb6ff" d="M28 22 18 5 32 1 46 5 36 22Z"/>
+<circle cx="32" cy="32" r="5" fill="#96f4dc"/></svg>

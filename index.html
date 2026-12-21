@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+
+
+<link rel="stylesheet" href="/style.css">
+<script defer src="/model.js"></script><script defer src="/app.js"></script><link rel="stylesheet" href="/home.css"><script defer src="/home.js"></script><link rel="stylesheet" href="/night.css"><style>
+nav{height:56px}nav .brand{font-size:12px;letter-spacing:.05em;gap:7px}nav .brand img{width:25px}
+nav .primary{background:none;box-shadow:none;border:1px solid #393743;border-radius:6px;font-size:13px;min-height:32px;padding:0 13px;color:#e6e3ef}
+nav .primary:hover{background:#202028}
+#hero{margin:0;padding:66px 0 60px;min-height:0;gap:4%;display:flex;flex-direction:row;justify-content:space-between;align-items:center;border:0;border-radius:0;background:none;overflow:visible;text-align:left}
+#hero:before{display:none}
+#hero .copy{width:48%}
+.kicker,.trace .row,#readings small{font:10px/1.5 ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase;color:#a6a3b4}
+.kicker{display:inline-flex;align-items:center;gap:10px}
+.kicker i{display:inline-block;background:linear-gradient(135deg,#71ffcb,#a385ff);width:15px;height:12px;mask-image:repeating-linear-gradient(#000 0 3px,transparent 3px 4.5px);transform:skew(-23deg)}
+#hero h1{font-size:clamp(36px,4.25vw,60px);font-weight:400;line-height:1.1;letter-spacing:-.058em;margin:16px 0}
+#hero h1 span{background:none;color:#aca2d9}
+#hero p{margin:0;max-width:385px;font-size:15px;line-height:1.52;color:#a9a8b5}
+#hero .actions{justify-content:start;gap:21px;margin-top:23px}
+#hero .actions a{padding:0;min-height:36px;font-size:13px;display:inline-flex;align-items:center;color:#cccad6}
+#hero .actions .primary{border:0;background:#c1afff;box-shadow:none;color:#140c26;padding:0 15px;gap:10px;border-radius:6px;font-weight:500}
+#hero .data:hover,.kicker:hover{color:white}
+.trace{width:46%;display:block;padding-top:10px}
+.trace svg{width:100%;display:block;margin-top:14px}
+#traceTime{color:#c7b7ff}
+.trace:hover path{opacity:1}
+.ribbon{padding:19px 0;border-block:1px solid #27262e}
+#readings{min-height:0;text-align:left}
+#readings div{padding:0 0 0 14%}
+#readings div:first-child{padding:0}
+#readings b{font-size:19px;line-height:1.2;margin-top:5px}
+#experiments .intro{min-height:0;padding:76px 0 42px}
+@media(max-width:1000px){#hero h1{font-size:4vw}}
+@media(max-width:850px){
+ nav .links{top:56px}
+ #hero{padding:32px 0 20px;display:block}
+ #hero .copy{width:100%}
+ #hero h1{font-size:clamp(25px,8.55vw,44px);margin:12px 0 10px}
+ #hero p{font-size:14px;max-width:355px}
+ #hero .actions{margin-top:17px}
+ .trace{width:100%;max-width:510px;margin-top:24px;padding:14px 0 0;border-top:1px solid #ffffff12}
+ .trace svg{margin-top:7px}
+ #readings div{padding-left:8%}
+ #readings small,.trace .row,.kicker{font-size:9px}
+ #experiments .intro{padding-top:48px}
+}
+@media(max-width:540px){
+ nav{height:51px}nav .links{top:51px}
+ nav .brand{font-size:10px;max-width:none;white-space:nowrap;gap:5px;letter-spacing:.015em}
+ nav .brand img{width:20px}
+ nav .primary{font-size:11px;min-height:30px;padding:0 9px}
+ #menu{border:none;background:none;padding:0 4px;min-height:34px;width:30px;font-size:16px}
+ #hero .actions a{font-size:12px}
+ #readings{row-gap:15px}#readings div:nth-child(odd){padding:0}#readings div:nth-child(even){padding-left:13%}
+ #readings b{font-size:17px;margin-top:2px}.ribbon{padding:14px 0}
+}
+@media(max-width:350px){nav .brand{font-size:9px}#hero h1{font-size:8.3vw}.trace .row{letter-spacing:.025em}}
+#engines{padding:32px 0}.eyeline{font:10px monospace;color:#a8a4bb;text-transform:uppercase;letter-spacing:.1em}.brands{display:flex;align-items:center;gap:16px 22px;flex-wrap:wrap;margin:18px 0 50px}.brands span{display:inline-flex;align-items:center;font-size:13px;gap:7px;color:#babac8}.brands svg{width:19px;height:19px}
+.suitehead,.filters,.catalog a{display:flex;align-items:center}
+.suitehead{justify-content:space-between}
+.suitehead span{font:10px monospace;text-transform:uppercase;letter-spacing:.1em;color:#a29db5}
+#engines h2{margin:0;font-size:clamp(25px,3vw,34px);font-weight:450;letter-spacing:-.045em}
+.filters{gap:23px;margin:12px 0 0;border-bottom:1px solid #29282f}
+.filters button{background:none;border:0;border-bottom:1px solid transparent;border-radius:0;min-height:41px;padding:0 2px;font-size:14px;color:#9998a7;letter-spacing:0;margin-bottom:-1px}
+.filters button[aria-pressed=true]{color:#c5b8ff;border-color:#b299ff}
+.catalog{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:46px}
+.catalog a{gap:18px;min-width:0;padding:18px 4px;border-bottom:1px solid #212127}
+.catalog svg{flex:none;width:23px;stroke:#b49aff;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.catalog a[data-group=Network] svg:first-child{stroke:#75d3bf}
+.catalog a[data-group=Proofs] svg:first-child{stroke:#91aefa}
+.catalog svg.go{width:16px;margin-left:auto;stroke:#848394;transition:transform .18s}
+.catalog a:is(:hover,:focus-visible){background:#ffffff04}
+.catalog a:is(:hover,:focus-visible) .go{stroke:white;transform:translate(2px,-2px)}
+.catalog h3{font-size:17px;font-weight:450;margin:0 0 5px;letter-spacing:-.025em;line-height:1.2}
+.catalog p{font-size:13px;line-height:1.35;color:#a3a2b2}
+@media(max-width:780px){
+.catalog{grid-template-columns:1fr}
+.catalog a{padding:12px 1px;gap:14px;min-height:62px}
+.catalog h3{font-size:15px;margin-bottom:3px}
+.catalog p{font-size:12px}
+.catalog svg{width:20px}.catalog svg.go{width:14px}
+.filters{gap:clamp(13px,5vw,27px);margin-top:6px}.filters button{font-size:13px}
+.brands{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 5px;margin-bottom:36px}.brands span{font-size:11px}.brands svg{width:15px;height:15px}.links details div{max-height:60vh;overflow:auto}
+}
+@media(max-width:355px){.brands{grid-template-columns:1fr 1fr}.catalog a{gap:10px}.filters{gap:12px}}
+</style><link rel="stylesheet" href="/glass.css"><title>Consensus Machine | Solana Network Lab</title>
+<meta name="description" content="Map Solana stake, stress-test validator quorums and explore tensor decomposition, encrypted arithmetic and shard recovery.">
+<meta name="theme-color" content="#09090f">
+<link rel="canonical" href="https://consensusmachine.online/">
+<link rel="icon" type="image/svg+xml" href="/mark.svg?v=2">
+<link rel="apple-touch-icon" href="/touch.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Consensus Machine">
+<meta property="og:url" content="https://consensusmachine.online/">
+<meta property="og:title" content="Consensus Machine | Solana Network Lab">
+<meta property="og:description" content="Map Solana stake, stress-test validator quorums and explore tensor decomposition, encrypted arithmetic and shard recovery.">
+<meta property="og:image" content="https://consensusmachine.online/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Consensus Machine | Six violet facets surrounding a mint core">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Consensus Machine | Solana Network Lab">
+<meta name="twitter:description" content="Map Solana stake, stress-test validator quorums and explore tensor decomposition, encrypted arithmetic and shard recovery.">
+<meta name="twitter:image" content="https://consensusmachine.online/social.png">
+<script defer src="/wallet-picker.js"></script></head>
+<body><header><nav><a class="brand" href="#top"><img src="/mark.svg?v=2" alt="">CONSENSUS MACHINE</a><div class="links" id="links">
+<details><summary>Protocol suite</summary><div><small>Consensus Machine</small><a href="/compute.html">Tensor engine<span>Signed worker agreement and decomposition</span></a><a href="/compute.html#merkle">Merkle engine<span>Snapshots and inclusion proofs</span></a><a href="/compute.html#bench">Benchmarks<span>CPU, WebGPU and WebAssembly</span></a><a href="#lab">Voting engine <span>Simulate stake-weighted validator votes</span></a><a href="#experiments">Fault injection <span>Test outages, partitions and double votes</span></a><a href="#scenarios">Scenario library <span>Compare five experiments</span></a></div></details>
+<details><summary>Network</summary><div><small>Solana mainnet</small><a href="#staking">Soft staking<span>Wallet balance and daily points</span></a><a href="/compute.html#registry">Receipt registry<span>Publish digests and inspect finalized memos</span></a><a href="/compute.html#compression">State compression<span>Inspect SPL trees</span></a><a href="#curve">Stake curve<span>Explore concentration thresholds</span></a><a href="#overview">Network overview<span>Follow the latest finalized slot</span></a><a href="#network">Network explorer<span>Inspect throughput and epoch progress</span></a><a href="#stake">Validator stake<span>Explore the largest 32 identities</span></a></div></details>
+<details><summary>Resources</summary><div><small>Research</small><a href="/proof.html">Zero-knowledge proofs<span>Private commitments and recursion</span></a><a href="/compute.html#privacy">Cryptography<span>Secret sharing and homomorphic addition</span></a><a href="#research">Technical notes<span>Quorum thresholds and vote timing</span></a><a href="#start">Quick start<span>Run a round and save a receipt</span></a><a href="#guide">FAQ<span>Model assumptions and data sources</span></a></div></details></div>
+<div class="row"><a class="btn primary studioNav" href="/compute.html">Studio ↗</a><button id="connect" class="primary">Connect wallet</button><button id="menu" aria-label="Toggle navigation" aria-expanded="false">☰</button></div></nav></header>
+<main id="top" class="wrap">
+<section id="hero">
+<canvas aria-hidden="true" hidden></canvas>
+<div class="copy">
+<a class="kicker" href="#stake"><i></i>Solana / Validator explorer ↗</a><small hidden id="eyebrow"></small>
+<h1>Consensus <span>Machine</span></h1>
+<p>Run parallel tensor graphs, add encrypted integers and map stake concentration across Solana.</p>
+<div class="actions"><a class="btn primary" href="/compute.html">Open studio <span>↗</span></a><a class="data" href="#staking">Stake tokens →</a></div>
+</div>
+<a class="trace" href="/compute.html" aria-label="Compute a matrix product"><div class="row"><span>Tensor · 16 × 16</span><span id="rootPreview">SHA-256</span></div><svg id="bundle" viewBox="0 0 480 158" aria-hidden="true"></svg></a></section>
+<div class="ribbon"><a href="#network" id="readings" aria-label="Solana network measurements">Reading Solana mainnet…</a><small>Built for the Solana network</small><div class="mask"><div class="ticker"><div><b><i></i>SOLANA</b><b>◈　Validators</b><b>◌　Epochs</b><b>◫　Slots</b><b>⬡　JSON-RPC</b></div></div></div></div>
+<div style="padding-top:32px"><div class="eyeline">Technology stack</div><!--STACK--></div>
+<style>
+#staking{scroll-margin-top:80px;margin:10px 0 36px;padding:clamp(16px,3vw,28px);background:radial-gradient(ellipse at 0 0,#6944b936,transparent 68%),var(--frost);border:1px solid #cabaff32;border-radius:14px;text-align:left;box-shadow:var(--rim)}
+#staking h2{font:inherit;font-size:24px;letter-spacing:-.04em;margin:0;display:flex;align-items:center;gap:9px}
+#staking p{font-size:13px;line-height:1.55;color:#c6c2d5;margin:10px 0;max-width:none}
+#staking .statsHold{display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px;border-block:1px solid #ffffff19;margin:15px 0;padding:14px 0}
+#staking small{display:block;text-transform:uppercase;color:#b6abcf;font:10px monospace;letter-spacing:.06em;margin-bottom:6px}
+#staking output{font:16px monospace;overflow-wrap:anywhere}
+#staking button{font-size:13px;min-height:36px;padding:0 13px}
+#staking #holdStatus{color:#99e5d7}
+#staking code{font-size:11px;overflow-wrap:anywhere}
+#staking summary{cursor:pointer;font-size:13px;color:#bdaeff}
+#staking [hidden]{display:none}
+@media(max-width:480px){#staking .statsHold{grid-template-columns:1fr 1fr}#staking .statsHold div:first-child{grid-column:span 2}}
+</style>
+<section id="staking">
+<div class="row"><h2><img src="/mark.svg?v=2" width="25" alt="">Soft staking</h2><small>Solana / Mainnet</small></div>
+<p>Keep your tokens in your wallet. Check in once per UTC day with at least one token to collect one loyalty point.</p>
+<div class="statsHold"><div><small>Wallet balance</small><output id="held">—</output></div><div><small>Points</small><output id="loyalty">—</output></div><div><small>Day streak</small><output id="streakDays">—</output></div></div>
+<div class="row"><button class="primary" id="joinHold">Connect wallet</button><button id="leaveHold" hidden>Stop staking</button></div>
+<p id="holdStatus" role="status"></p>
+<p>Points stay in this browser and have no cash value. No lockup or token payouts.</p>
+<details><summary>Mint and staking rules</summary><code>EDrbsPFbkrwCizdh4KpdTA9LQzGmbw9GEdkGqzBsqj2Q</code><p>Only your finalized balance at check-in counts. Miss a day and the streak resets. Stopping keeps your points. Clearing site data deletes your record.</p></details>
+</section>
+<script defer src="/staking.js"></script>
+<section id="start" class="micro">
+<div class="barhead"><h2>Execution paths</h2><a href="/compute.html">Studio ↗</a></div>
+<div class="paths">
+<a href="/compute.html#tensor"><small>01　/　Parallel execution</small><h3>Tensor decomposition</h3><p>Factor a matrix product into singular values and inspect its numerical rank.</p><span>Matrix → SVD　↗</span></a>
+<a href="/compute.html#privacy"><small>02　/　Cryptography</small><h3>Encrypted addition</h3><p>Combine Paillier ciphertexts and decrypt only the resulting sum.</p><span>Paillier · 2048 bit　↗</span></a>
+<a href="/compute.html#recovery"><small>03　/　Resilience</small><h3>Shard reconstruction</h3><p>Recover a payload from any eight surviving Reed–Solomon fragments.</p><span>GF(257) · 8 + 8　↗</span></a>
+</div></section>
+<section class="micro" id="telemetry">
+<div class="barhead"><h2>Network signals</h2><a href="#network">Explorer ↗</a></div>
+<div class="duo">
+<article id="overview"><div class="row"><small id="status">Connecting to Solana</small><a href="#network" aria-label="View mainnet telemetry">↗</a></div>
+<div class="readout"><div><strong id="slotNumber">—</strong><p>Finalized slot</p></div><div class="plot"><div id="wave"></div><small>TPS · oldest to newest</small></div></div>
+<a id="console" href="#network"><div id="ribbon"></div><div id="progress"></div><div class="scale"><span>Epoch progress</span><span id="progressText">—</span></div></a></article>
+<article id="token"><div class="row"><small>Solana / Activated stake</small><a href="#stake" aria-label="View stake explorer">↗</a></div>
+<div class="readout"><div><strong id="share32">—</strong><p>Top 32 stake share</p></div><div class="plot"><div id="weightsPlot"></div><small>Stake by rank · 1–32</small></div></div>
+<div class="stakeRow"><span>Identities<b id="identities">—</b></span><span>Nodes to ⅓<b id="cut">—</b></span><span>Staked SOL<b id="sol">—</b></span></div>
+<div class="scale"><a href="#stake">Stake explorer ↗</a><button id="load32" disabled>Load 32 weights →</button></div></article></div></section>
+<style>
+#curve{scroll-margin-top:80px;margin:-20px 0 40px;border:1px solid #c3b6ff24;background:var(--frost);border-radius:13px;padding:clamp(15px,2vw,26px);text-align:left}
+#curve h2{font-size:22px;margin:0;letter-spacing:-.035em}
+#curve button{min-height:34px;padding:0 11px;font-size:13px}
+#curve button[aria-pressed=true]{background:#beb0ff;color:#140f25}
+#curve .row{gap:8px}
+#curve small,#curve p{font:13px/1.5 system-ui;color:#bdb8cd;margin:8px 0}
+#curve output{font-size:clamp(18px,2vw,25px);color:#97eed8;display:block;margin:14px 0 4px}
+#curve svg{width:100%;height:112px;display:block;margin:12px 0;background:repeating-linear-gradient(0deg,#ffffff0c 0 1px,transparent 1px 25%)}
+#curve input{width:100%;accent-color:#b6a5ff;min-height:30px;padding:0;cursor:pointer}
+</style>
+<section id="curve">
+<div class="row"><h2>Stake concentration curve</h2><button id="curveReload">Refresh ↻</button></div>
+<p>How many Solana validator identities reach your target share of activated stake?</p>
+<div class="row"><div class="row" id="targets"><button data-ratio="third">⅓</button><button data-ratio="50">50%</button><button data-ratio="two">⅔</button><button data-ratio="90">90%</button></div><strong id="targetLabel"></strong></div>
+<input id="targetShare" type="range" min="1" max="100" value="50" step="0.01" aria-label="Target stake percentage">
+<output id="rankResult" aria-live="polite"></output>
+<svg viewBox="0 0 600 112" preserveAspectRatio="none" aria-label="Cumulative stake by identity rank, largest first" role="img">
+<defs><linearGradient id="curveTint" x2="0" y2="1"><stop stop-color="#9376ff" stop-opacity=".33"/><stop offset="1" stop-color="#9376ff" stop-opacity=".02"/></linearGradient></defs>
+<path id="curveArea" fill="url(#curveTint)"/><path d="M3 108L597 4" stroke="#ffffff42" stroke-dasharray="4 4"/>
+<path id="curveLine" fill="none" stroke="#bcabff" stroke-width="2"/><path id="curveCross" fill="none" stroke="#83eed6" stroke-dasharray="3 2"/><circle id="curveDot" r="0" fill="#83eed6"/></svg>
+<div class="row"><small>Largest first</small><small id="curveCount"></small></div>
+<p id="curveInfo" role="status"></p><small>One operator can run multiple identities. The dashed diagonal shows equal stake.</small>
+</section>
+<script>
+;(()=>{
+const el=id=>document.getElementById(id),slider=el('targetShare')
+let sums=[],ratio=1/3
+function crossing(values,r){
+ const total=values.at(-1)
+ const i=values.findIndex(s=>s>=total*r)
+ return {count:i+1,share:values[i]/total,sol:values[i]}
+}
+function draw(){
+ const label=ratio===1/3?'⅓':ratio===2/3?'⅔':Number((ratio*100).toFixed(2))+'%'
+ el('targetLabel').textContent=label
+ slider.value=ratio*100
+ slider.setAttribute('aria-valuetext',label)
+ for(const b of el('targets').children)b.setAttribute('aria-pressed',b.textContent===label)
+ if(!sums.length)return
+ const {count,share,sol}=crossing(sums,ratio)
+ el('rankResult').textContent='Top '+count+' of '+sums.length+' · '+(share*100).toFixed(2)+'%'
+ el('curveCount').textContent=Math.round(sol).toLocaleString('en-US')+' SOL in top '+count
+ const x=3+594*count/sums.length,y=108-104*share
+ el('curveCross').setAttribute('d','M3 '+y+'H'+x+'V108')
+ for(const [a,v] of Object.entries({cx:x,cy:y,r:4}))el('curveDot').setAttribute(a,v)
+}
+slider.oninput=()=>{ratio=+slider.value/100;draw()}
+for(const b of el('targets').children)b.onclick=()=>{const t=b.dataset.ratio;ratio=t==='third'?1/3:t==='two'?2/3:+t/100;draw()}
+async function refresh(){
+ const btn=el('curveReload'),info=el('curveInfo')
+ btn.disabled=true;info.textContent='Reading Solana mainnet…'
+ try{
+ const res=await fetch('/api/network?view=stake&curve=1',{cache:'no-store'})
+ const d=await res.json()
+ if(!res.ok||!d.weights?.length||d.weights.length!==d.count||!d.weights.every(w=>Number.isFinite(w)&&w>0))throw Error()
+ let sum=0
+ sums=d.weights.map(w=>sum+=w)
+ const path='M3 108'+sums.map((s,i)=>'L'+(3+594*(i+1)/sums.length).toFixed(2)+' '+(108-104*s/sum).toFixed(2)).join('')
+ el('curveLine').setAttribute('d',path)
+ el('curveArea').setAttribute('d',path+'V108Z')
+ info.textContent='Mainnet snapshot · '+new Date(d.time).toLocaleTimeString()+' · '+Math.round(sum).toLocaleString('en-US')+' SOL total'
+ draw()
+ }catch{info.textContent=sums.length?'Refresh failed. Showing the previous snapshot.':'Snapshot unavailable. Tap Refresh to retry.'}
+ finally{btn.disabled=false}
+}
+el('curveReload').onclick=refresh
+draw();refresh()
+})()
+</script>
+<section id="experiments" class="micro">
+<div class="barhead"><h2>Fault injection</h2><a href="#lab">Voting lab ↗</a></div>
+<div class="duo">
+<a class="fork" href="#lab" data-preset="split"><div><small>01　/　Partition</small><h3>Split the vote</h3><p>Move stake between two isolated forks.</p></div><svg viewBox="0 0 440 120" aria-hidden="true" id="splitArt"></svg></a>
+<a class="fork" href="#lab" data-preset="double"><div><small>02　/　Equivocation</small><h3>Byzantine overlap</h3><p>Let validators vote on both branches.</p></div><svg viewBox="0 0 440 120" aria-hidden="true" id="faultArt"></svg></a></div></section>
+<section id="feature" class="micro"><div class="row"><small>03　/　Outage sensitivity</small><a id="applyOutage" href="#lab">Replay in lab ↗</a></div>
+<div class="readout"><h3>Quorum boundary</h3><span id="outcome"></span></div>
+<div id="nodesMini" aria-hidden="true"></div>
+<label for="offline" class="scale"><span id="countOff"></span><span>22 votes required</span></label>
+<input type="range" id="offline" min="0" max="32" value="10" aria-label="Offline validators">
+<p>32 equal weights · 400 ms deadline · seed 73</p></section>
+<section id="scenarios"><div class="intro"><h2>Scenario library</h2><a class="btn" href="#lab">Open lab ↗</a></div>
+<div class="deck"><div id="cases"></div><div class="inside"><button id="pause" aria-label="Pause carousel">Ⅱ</button><div id="symbol" aria-hidden="true"></div><p id="quote"></p><a id="try" class="link" href="#lab"></a></div></div></section>
+<section id="research"><div class="intro"><h2>Technical notes</h2></div>
+<div class="books"><button id="book1"><svg viewBox="0 0 280 290" aria-hidden="true"></svg><span>Quorum</span></button><button id="book2">Vote Timing<sub>Arrival order and<br>the cost of latency</sub></button></div></section>
+<dialog id="paper"><form method="dialog"><button aria-label="Close">×</button></form><small>Consensus Machine · Research</small><h2></h2><p></p><a href="#lab" class="btn primary">Run the experiment</a></dialog>
+<section id="lab"><div class="intro"><small>Deterministic simulation</small><h2>The <em>voting</em> engine</h2><p>Tap a validator to cycle through A, B, offline and double vote. Scrub through the round to inspect each arrival.</p></div>
+<div class="panel"><div class="row"><h3 id="result" aria-live="polite"></h3><small>Local model · &gt; ⅔ stake</small></div>
+<div class="tabs" id="presets"><button data-preset="normal">Healthy</button><button data-preset="split">Partition</button><button data-preset="down">Outage</button><button data-preset="double">Double vote</button><button data-preset="slow">Latency spike</button></div>
+<div class="workspace"><div><div id="map"></div>
+<div class="row hint"><span style="color:#6841fa">● Fork A</span><span style="color:#c85b22">● Fork B</span><span>○ Offline</span><span>◐ Both</span></div>
+<input id="scrub" aria-label="Round time" type="range" min="0" max="400" value="400"><div class="row"><button class="primary" id="play">Replay round</button><button id="step">Next vote</button><span id="time" class="hint"></span></div></div>
+<div class="side"><label>Validator set<select id="size"><option value="16">16 equal votes</option><option selected value="32">32 equal votes</option><option value="64">64 equal votes</option><option value="skew">32 concentrated weights</option><option value="live" disabled id="liveOption">Top 32 by stake · loading</option></select></label>
+<p class="hint" id="origin"></p>
+<label><span>Delay spread · <b id="ms"></b></span><input id="delay" type="range" min="10" max="1400" step="10" value="300"></label>
+<label><span>Vote deadline · <b id="limit"></b></span><input id="deadline" type="range" min="50" max="1500" step="10" value="400"></label>
+<div><div class="row">Fork A <b id="a"></b></div><div class="bar"><i id="barA"></i></div><div class="row">Fork B <b id="b"></b></div><div class="bar"><i style="background:var(--b)" id="barB"></i></div><span id="timing" class="hint"></span></div>
+<button id="seed">Reseed</button><button id="reset">Reset round</button></div></div>
+<details><summary>Vote trace & validator weights</summary><div class="scroll"><table><thead><tr><th>Validator</th><th>Stake</th><th>Vote</th><th>Arrival</th><th>Status</th></tr></thead><tbody id="events"></tbody></table></div></details>
+<details><summary>Counterfactual sweep</summary><p>Remove the largest validators one by one from a healthy round. Equal weights break ties by node number. The denominator stays fixed.</p><div class="scroll"><table><thead><tr><th>Offline</th><th>Offline stake</th><th>A by deadline</th><th>Quorum</th></tr></thead><tbody id="sweep"></tbody></table></div></details>
+<details><summary>Replay receipts</summary><p>Export the parameters, relative stake weights and ordered votes. Import a receipt to check its SHA-256 digest and reproduce the round. A matching digest checks consistency, not authorship.</p><div class="tabs"><button id="save">Export JSON</button><button id="load">Verify & replay</button><input type="file" accept=".json" hidden id="receipt"></div><output class="hint" id="notice"></output></details></div></section>
+<section id="network"><div class="intro"><small>Solana mainnet</small><h2>Inside the <em>cluster</em></h2><p>Follow finalized slots and inspect recent throughput. Each bar represents a Solana performance sample.</p></div>
+<div class="panel"><div class="row"><h3>Network telemetry</h3><button id="refresh">Refresh</button></div><div id="netStatus" class="hint"></div>
+<div class="metrics" id="metrics"></div><p id="sample"></p><div id="chart"></div><p class="hint" id="leader"></p></div>
+<div class="panel" id="stake"><div class="row"><h3>Stake concentration</h3><button id="use" disabled class="primary">Simulate top 32</button></div><p class="hint" id="stakeStatus"></p><div class="metrics" id="stakeStats"></div>
+<div class="scroll"><table><thead><tr><th>Rank</th><th>Validator identity</th><th>Activated SOL</th><th>Share</th><th>Cumulative</th></tr></thead><tbody id="validators"></tbody></table></div></div></section>
+<section id="engines"><div class="suitehead"><h2>Protocol suite</h2><span>10 modules</span></div><div class="filters" aria-label="Module category"><button type="button" aria-pressed="true">All</button><button type="button" aria-pressed="false">Execution</button><button type="button" aria-pressed="false">Proofs</button><button type="button" aria-pressed="false">Network</button></div><div class="catalog"><a href="/compute.html#tensor" data-group="Execution"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l9-5 9 5-9 5z M3 7v10l9 5 9-5V7 M12 12v10 M7 5l10 5v9"/></svg><div><h3>Tensor consensus</h3><p>Three workers sign one matrix product</p></div><svg class="go" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M5 5h10v10"/></svg></a><a href="/compute.html#merkle" data-group="Proofs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v4M5 13v-3h14v3M10 2h4v4h-4zM3 13h4v4H3zM17 13h4v4h-4zM5 17v4m14-4v4"/></svg><div><h3>Merkle proofs</h3><p>Trace inclusion paths across snapshots</p></div><svg class="go" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M5 5h10v10"/></svg></a><a href="/compute.html#registry" data-group="Network"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h15l-3 3H3zM3 10h15l3 3H6zM6 16h15l-3 3H3z"/></svg><div><h3>Solana registry</h3><p>Sign receipts and verify onchain memos</p></div><svg class="go" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M5 5h10v10"/></svg></a><a href="/compute.html#bench" data-group="Execution"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19h18M5 15V9m5 6V3m5 12V6m5 9v-4"/></svg><div><h3>Runtime benchmarks</h3><p>Compare CPU, WASM and WebGPU</p></div><svg class="go" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M5 5h10v10"/></svg></a><a href="/compute.html#recovery" data-group="Execution"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 14h6v6h-6zM4 14h6v6H4zM17 3v8m-4-4h8"/></svg><div><h3>Erasure recovery</h3><p>Restore data from 8 of 16 shards</p></div><svg class="go" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M5 5h10v10"/></svg></a><a href="/compute.html#privacy" data-group="Proofs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10h12v11H6zM8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg><div><h3>Private arithmetic</h3><p>Split secrets and add encrypted values</p></div><svg class="go" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M5 5h10v10"/></svg></a><a href="/compute.html#neural" data-group="Execution"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h4v4H3zM3 16h4v4H3zM17 10h4v4h-4zM7 6l10 6-10 6M5 8v8"/></svg><div><h3>Neural consensus</h3><p>Measure disagreement across models</p></div><svg class="go" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M5 5h10v10"/></svg></a><a href="/compute.html#graph" data-group="Network"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h4l3-9 5 18 3-9h5"/></svg><div><h3>Spectral analysis</h3><p>Find weak links in a network</p></div><svg class="go" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M5 5h10v10"/></svg></a><a href="/compute.html#compression" data-group="Network"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l9-5 9 5-9 5zM3 12l9 5 9-5M3 17l9 5 9-5"/></svg><div><h3>State compression</h3><p>Check SPL tree roots and Keccak paths</p></div><svg class="go" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M5 5h10v10"/></svg></a><a href="/proof.html" data-group="Proofs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 9c4-8 11 1 6 5-4 4-9-8-13-8-6 0-6 11 0 11 2 0 3-1 4-3"/></svg><div><h3>Recursive proofs</h3><p>Fold two private proofs into one</p></div><svg class="go" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M5 5h10v10"/></svg></a></div></section>
+<section id="guide"><div class="intro"><small>FAQ</small><h2>Frequently asked <em>questions</em></h2></div>
+<details><summary>What is Consensus Machine?</summary>A browser studio for matrix decomposition, encrypted arithmetic, data recovery and Solana network analysis. A wallet is optional unless you sign, publish or request your wallet history.</details>
+<details><summary>Can I affect live validators?</summary>No. Voting experiments are local. Only the registry can request publication of a mainnet memo through your wallet.</details>
+<details><summary>How do I replay a saved round?</summary>Open Replay receipts under the voting engine. Select Verify & replay and choose an exported JSON file.</details>
+<details><summary>What does quorum mean here?</summary>Each validator has a stake weight. A fork reaches quorum when votes arriving before or at the deadline account for more than two thirds of total weight. Offline stake remains in the denominator. A double voter counts once on each fork. Two quorums require more than one third of stake to overlap.</details>
+<details><summary>How does this differ from Solana finality?</summary>This is a single-round experiment. Partitions assign votes to isolated branches. Delays are seeded draws from 10 ms to 10 ms plus the selected spread. No validator signs a transaction. The model omits lockouts, fork choice, leader rotation and multi-slot confirmation. A simulated quorum does not confirm a block on Solana.</details>
+<details><summary>Where do the numbers come from?</summary>Solana JSON-RPC provides finalized epoch information, a processed slot leader and recent performance samples. TPS uses reported transactions divided by sample seconds. We group current and delinquent vote accounts by node identity and sum activated stake. The one-third count assumes a descending stake order and does not identify common ownership. Imported weights are normalized to the top 32 only.</details><div class="ask"><h3>Explore the protocol suite</h3><a class="btn primary" href="/compute.html">Open studio</a></div></section>
+</main><footer><div class="wrap"><div class="footgrid"><div><a class="brand" href="#top"><img src="/mark.svg?v=2" alt="">CONSENSUS MACHINE</a><p>Tensor execution, private arithmetic and Solana network analysis.</p><small>Find a validator</small><form id="find"><input required aria-label="Validator identity prefix" placeholder="Identity or prefix"><button class="primary">Search</button></form><output id="message"></output></div>
+<div><small>Protocol</small><a href="#overview">Mainnet</a><a href="#token">Solana stake</a></div>
+<div><small>Products</small><a href="/compute.html">Protocol suite</a><a href="/proof.html">Proofs</a><a href="#lab">Voting engine</a><a href="#network">Explorer</a><a href="#scenarios">Experiments</a></div>
+<div><small>Build</small><a href="#lab">Launch lab　↗</a><a href="#research">Research</a><a href="#guide">FAQ</a></div>
+<div><small>Connect</small><a href="https://x.com/consensus_mac" target="_blank" rel="noopener noreferrer" aria-label="@consensus_mac on X" style="display:inline-flex;align-items:center;gap:6px;font-size:13px"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 2H22l-7.6 8.7L23.3 22h-7l-5.5-7.2L4.5 22H1.4l8-9.1L.9 2h7.2l5 6.6zm-1.2 18h1.9L7.1 3.9H5.2z"/></svg>@consensus_mac</a><a href="#top">Back to top ↑</a><button id="share">Copy URL</button></div></div>
+<div class="row legal">© 2026 Consensus Machine <a href="#guide">Model & data sources</a></div><div class="word" aria-hidden="true">CONSENSUS MACHINE</div></div></footer><script>
+document.addEventListener('DOMContentLoaded',()=>{
+ import('/engine.mjs').then(async({inputs,multiply,tree,rows})=>{
+ const pair=inputs(16,73),product=multiply(pair,16),m=await tree(rows(product,16))
+ document.getElementById('rootPreview').textContent='Root · '+m.root.slice(0,12)
+ let g=''
+ ;[...pair,product].forEach((arr,k)=>{
+ const peak=Math.max(...arr.map(Math.abs))
+ arr.forEach((v,i)=>{g+='<rect x="'+(k*179+i%16*7.6)+'" y="'+(13+Math.floor(i/16)*7.6)+'" width="6" height="6" rx="1" fill="'+(v>=0?'#b39bff':'#75dcca')+'" opacity="'+(.12+.88*Math.abs(v)/peak)+'"/>'})
+ })
+ document.getElementById('bundle').innerHTML=g+'<g fill="#aea6c9" font-size="23" text-anchor="middle"><text x="149" y="81">×</text><text x="328" y="81">=</text></g>'
+ })
+ const filters=document.querySelectorAll('.filters button')
+ for(const filter of filters)filter.onclick=()=>{
+  filters.forEach(item=>item.setAttribute('aria-pressed',item===filter))
+  document.querySelectorAll('.catalog a').forEach(item=>item.hidden=filter.textContent!=='All'&&item.dataset.group!==filter.textContent)
+ }
+ const bar=document.getElementById('readings'),source=document.getElementById('metrics'),status=document.getElementById('status')
+ function render(){
+ if(status.textContent.includes('unavailable')){bar.textContent='Solana data unavailable · Open explorer to retry';return}
+ if(source.children.length)bar.replaceChildren(...Array.from(source.children,d=>{
+ const group=document.createElement('div'),label=document.createElement('small')
+ label.textContent=d.firstChild.textContent;group.append(label,d.querySelector('b').cloneNode(true));return group
+ }))
+ }
+ const observer=new MutationObserver(render)
+ for(const node of [source,status])observer.observe(node,{childList:true})
+ render()
+})
+</script></body></html>

@@ -1,0 +1,59 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="/compute.css"><script defer src="/compute.js"></script><link rel="stylesheet" href="/glass.css"><title>Protocol Studio | Consensus Machine</title>
+<meta name="description" content="Run tensor operations, combine encrypted integers, reconstruct data from shards and publish receipt digests on Solana.">
+<meta name="theme-color" content="#09090f">
+<link rel="canonical" href="https://consensusmachine.online/compute.html">
+<link rel="icon" type="image/svg+xml" href="/mark.svg?v=2">
+<link rel="apple-touch-icon" href="/touch.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Consensus Machine">
+<meta property="og:url" content="https://consensusmachine.online/compute.html">
+<meta property="og:title" content="Protocol Studio | Consensus Machine">
+<meta property="og:description" content="Run tensor operations, combine encrypted integers, reconstruct data from shards and publish receipt digests on Solana.">
+<meta property="og:image" content="https://consensusmachine.online/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Consensus Machine | Six violet facets surrounding a mint core">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Protocol Studio | Consensus Machine">
+<meta name="twitter:description" content="Run tensor operations, combine encrypted integers, reconstruct data from shards and publish receipt digests on Solana.">
+<meta name="twitter:image" content="https://consensusmachine.online/social.png">
+<script defer src="/wallet-picker.js"></script></head><body>
+<header><a href="/" class="logo"><img src="/mark.svg?v=2" alt=""> CONSENSUS MACHINE</a><a href="/#network">Mainnet ↗</a><button id="connect">Connect wallet</button></header>
+<main><div class="eyeline">Protocol studio / Solana</div><h1>Protocol <em>studio</em></h1>
+<nav id="tools"><a href="#tensor">Tensor</a><a href="#merkle">Merkle</a><a href="#registry">Registry</a><a href="#bench">Benchmarks</a><a href="#recovery">Recovery</a><a href="#privacy">Cryptography</a><a href="#neural">Neural</a><a href="#graph">Spectral</a><a href="#compression">SPL trees</a><a href="/proof.html">ZK proofs ↗</a><a href="/#lab">Fault lab ↗</a></nav>
+<section id="tensor"><h2>Tensor consensus</h2><p>Multiply two integer matrices on three independent browser workers. Each signs its result with a temporary P-256 key. Two matching signatures and a local result check are required. All workers run on this device.</p>
+<div class="controls"><label>Square size<select id="size"><option>4</option><option>8</option><option selected>16</option><option>32</option><option>64</option></select></label><label>Seed<input id="seed" value="73" type="number" min="1" max="4294967295"></label><button id="gen">Generate inputs</button><button id="run" class="act">Run tensor job ↗</button></div>
+<details><summary>Edit matrices · JSON</summary><p>Two flat row-major arrays, integers from −1000 to 1000.</p><textarea id="pair"></textarea></details>
+<label><input type="checkbox" id="fault"> Introduce a one-unit error on worker 3</label>
+<div id="flow"><span>Input</span><b>→</b><span>3 workers</span><b>→</b><span>Agreement</span><b>→</b><span>Merkle root</span></div>
+<div id="votes"></div><div class="grid"><canvas id="heat" width="512" height="512" hidden></canvas><div><pre id="result">Ready to run. No wallet required.</pre><button id="export" disabled>Export receipt</button> <button id="decompose" disabled>Decompose · SVD</button><pre id="svd"></pre></div></div>
+<details><summary>Dynamic dependency graph · DAG</summary><p>Run four independent matrix products with two workers, then combine pairs and reduce their sums. The scheduler releases each dependent task when its inputs finish.</p><button id="dag">Execute graph</button><pre id="dagout"></pre></details>
+</section>
+<section id="merkle"><h2>Merkle state engine</h2><p>Build a SHA-256 tree over one entry per line. Leaves include their index. Odd nodes duplicate the final child. Edit an entry or import a tensor output to compare snapshots.</p>
+<textarea id="records">alpha
+beta
+gamma
+delta</textarea>
+<button id="tree" class="act">Commit snapshot</button> <button id="from">Load tensor rows</button><pre id="roots"></pre>
+<label>Leaf index<input type="number" min="0" value="0" id="index"></label><button id="branch">Create proof</button><textarea id="proof" placeholder="Inclusion proof JSON" aria-label="Inclusion proof"></textarea><button id="verifyPath">Verify against current root</button><pre id="checked"></pre></section>
+<section id="registry"><h2>Receipt registry</h2><p>Check an exported receipt by re-running its product, rebuilding the root and verifying each worker signature. A receipt proves consistency, not the identity of remote nodes.</p>
+<label>Import receipt<input id="import" type="file" accept=".json"></label><pre id="receipt"></pre>
+<button id="sign">Sign digest with wallet</button> <button id="anchor" class="act">Review mainnet memo</button>
+<p>Only the CM1 digest is published. Your wallet pays the Solana network fee. No tokens are transferred by the memo. Anchors are public and permanent.</p>
+<dialog id="review"><h2>Publish to Solana mainnet?</h2><pre id="summary"></pre><button id="cancel">Cancel</button> <button id="send" class="act">Continue to wallet</button></dialog>
+<label>Transaction signature<input id="tx" autocomplete="off" placeholder="Solana transaction signature"></label><button id="inspect">Check finalized memo</button> <button id="history">Scan wallet history</button><pre id="txout"></pre></section>
+<section id="bench"><h2>Runtime benchmarks</h2><p>Compare exact integer outputs from JavaScript, WebAssembly, WebGPU and three workers on the current inputs. GPU time includes setup and readback. Worker time includes signing. Single runs vary by device.</p><button id="benchmark" class="act">Benchmark runtimes</button><pre id="benchout"></pre></section>
+<section id="recovery"><h2>Reed–Solomon recovery</h2><p>Encode up to 64 KiB into eight data and eight parity fragments over GF(257). Select fragments to remove before reconstruction. This uses a local educational format.</p><input type="file" id="payload"><div id="fragments"></div><button id="recover" class="act">Reconstruct bytes</button><pre id="recovered"></pre></section>
+<section id="privacy"><h2>Threshold sharing</h2><p>Split a new random 32-byte value into five Shamir shares. Keep any three lines to reconstruct it. Use generated test material only.</p><button id="split">Generate shares</button><textarea id="shares" aria-label="Shamir shares"></textarea><button id="combine">Recover from shares</button><pre id="secret"></pre>
+<h2>Homomorphic addition</h2><p>Add two encrypted nonnegative integers with a fresh 2048-bit Paillier key. Only the sum is decrypted. Key generation runs locally and can take a minute.</p><div class="controls"><label>Operand A<input id="left" type="number" value="31"></label><label>Operand B<input id="right" type="number" value="42"></label><button id="he" class="act">Encrypt & add</button></div><pre id="cipher"></pre><a href="/proof.html">Open recursive proofs ↗</a></section>
+<section id="neural"><h2>Neural consensus</h2><p>Train three small neural networks independently on the XOR truth table. Compare their predictions on a point in the unit square. This is a toy classification task.</p><div class="controls"><label>X<input id="x" type="number" step=".1" value="1"></label><label>Y<input id="y" type="number" step=".1" value="0"></label><button id="infer" class="act">Train & compare</button></div><pre id="prediction"></pre></section>
+<section id="graph"><h2>Spectral connectivity</h2><p>Enter undirected edges as node pairs, one per line. Inspect the graph Laplacian and its second eigenvalue. A value near zero indicates disconnection. The graph is user supplied, not observed Solana peer traffic.</p><textarea id="edges">0 1
+1 2
+2 0
+2 3
+3 4
+4 5
+5 3</textarea><button id="analyze" class="act">Analyze graph</button><pre id="spectrum"></pre></section>
+<section id="compression"><h2>Solana state compression</h2><p>Read a finalized SPL Account Compression v1 tree account. Paste a 32-byte leaf hash and bottom-up sibling hashes to check a full Keccak path against its current root. Include canopy nodes.</p><label>Tree address<input id="address"></label><button id="fetchTree">Read tree</button><pre id="treeInfo"></pre><label>Leaf index<input id="pos" type="number" min="0" value="0"></label><textarea id="siblings" placeholder="Leaf hash then sibling hashes, hex, one per line" aria-label="Keccak path"></textarea><button id="verifySPL">Verify inclusion</button><pre id="spl"></pre></section>
+<output id="status" role="status"></output>
+<div class="eyeline">Technology stack</div><!--STACK--></main></body></html>

@@ -1,0 +1,21 @@
+{
+  "name": "consensus-machine",
+  "private": true,
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node model.test.js && node engine.test.mjs"
+  },
+  "dependencies": {
+    "@solana/web3.js": "1.98.4",
+    "@noble/hashes": "1.8.0",
+    "buffer": "6.0.3",
+    "shamir-secret-sharing": "0.0.4",
+    "paillier-bigint": "3.4.3",
+    "ml-matrix": "6.12.1",
+    "esbuild": "0.25.12",
+    "simple-icons": "14.15.0",
+    "o1js": "2.10.0",
+    "watr": "5.13.9",
+    "@noble/curves": "1.9.7"
+  }
+}

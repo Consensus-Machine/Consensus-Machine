@@ -1,0 +1,60 @@
+/* Fixed ambient light, with blur reserved for floating surfaces. */
+body{isolation:isolate;background:#09090f}
+body::before{
+ content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
+ background:radial-gradient(ellipse 72% 66% at 83% 14%,#714acc38,transparent 82%),
+ radial-gradient(ellipse 65% 57% at -8% 75%,#276b8130,transparent 85%),
+ linear-gradient(122deg,transparent 20%,#bdc5ff08 41%,transparent 54%);
+}
+:root{
+ --frost:linear-gradient(132deg,#ffffff10,transparent 38%,#aa8eff07),#11111c92;
+ --rim:inset 0 1px #ffffff10,0 6px 22px #02010b21;
+}
+.paths a,.fork,#telemetry article,#feature.micro,body:not(:has(#top)) main>section,.books button{
+ background:var(--frost);border-color:#ddd7ff24;box-shadow:var(--rim)
+}
+#telemetry #token{background:linear-gradient(135deg,#5de1ce14,transparent 65%),var(--frost)}
+.catalog a:is(:hover,:focus-visible),.paths a:hover,.fork:hover{background-color:#9984eb16;border-color:#bcacff55}
+body>header:has(nav .brand){background:#0b0a13bd;border-color:#e0deff1a;backdrop-filter:blur(22px) saturate(144%)}
+body #hero .actions .primary,.act{
+ background:linear-gradient(170deg,#e2daff,#b9a4ff 76%);box-shadow:inset 0 1px #fff9,0 3px 20px #7953fc2b
+}
+body #hero h1 span{background:linear-gradient(112deg,#dfd6ff,#a693ec 78%,#b1bdeb);background-clip:text;color:transparent}
+dialog::backdrop{background:#04041185;-webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px)}
+dialog:is(#paper,#review),nav .links details div{
+ background:radial-gradient(ellipse at top right,#9472ec30,transparent 65%),linear-gradient(145deg,#282737ec,#10101ad9);
+ border:1px solid #e0dbff38;border-radius:16px;
+ box-shadow:inset 0 1px #ffffff26,0 24px 84px #0009;
+ -webkit-backdrop-filter:blur(26px) saturate(155%);backdrop-filter:blur(26px) saturate(155%)
+}
+#paper p{font-size:15px;line-height:1.6;color:#d2cfdf}
+#paper form button{background:#ffffff0c;border:1px solid #ffffff20;border-radius:50%;padding:0;width:36px;min-height:36px}
+#review pre{white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:850px){
+ nav #links{background:linear-gradient(140deg,#242236fa,#101019fa);border:1px solid #ffffff21;border-radius:14px;box-shadow:var(--rim),0 24px 50px #0008}
+ nav #links details div{background:#0002;box-shadow:none;border:0;backdrop-filter:none}
+ #paper,#review{padding:21px}
+}
+@media(prefers-reduced-transparency:reduce){
+ dialog:is(#paper,#review),nav .links details div,nav #links{background:#181724}
+}
+.brand img{filter:none}
+#connect{white-space:nowrap;font-size:12px;min-height:32px;padding:0 11px;border-radius:7px;color:#e7ddff;background:#ad97ff14;border:1px solid #c7b4ff42}
+dialog#walletPane{width:min(390px,92vw);max-width:92vw;padding:22px;background:linear-gradient(145deg,#262338ee,#10101aed);border:1px solid #d7caff35;box-shadow:inset 0 1px #ffffff18,0 24px 90px #000a;backdrop-filter:blur(26px);border-radius:18px;text-align:left;color:#f4f2ff}
+#walletPane small{color:#b6a1ff;font:10px monospace;letter-spacing:.12em}
+#walletPane h2{font-size:25px;margin:12px 0 20px;font-weight:450}
+#walletPane form{float:right;margin:0}
+#walletPane form button{padding:0;width:32px;min-height:32px;border-radius:50%;font-size:19px}
+#walletChoices{display:grid;gap:7px}
+#walletChoices>*{display:flex;align-items:center;gap:10px;font:14px system-ui;color:white;text-decoration:none;border:1px solid #ffffff16;border-radius:10px;padding:11px;background:#ffffff06}
+#walletChoices>*:hover{background:#ac94ff18;border-color:#ac94ff55}
+#walletChoices img{width:28px;height:28px;border-radius:8px}
+#walletChoices span{margin-left:auto;font-size:11px;color:#c9baff}
+#walletPane p{font:13px/1.5 system-ui;margin:16px 0 0;color:#bebbcf;overflow-wrap:anywhere}
+#unlink{margin-top:14px;width:100%}
+#unlink[hidden]{display:none}
+@media(max-width:600px){nav #connect{font-size:11px;padding:0 7px}nav>.row{gap:5px}header .logo[href="/compute.html"]{order:3;font-size:11px}}
+@media(max-width:1100px){nav .studioNav{display:none}}
+#walletChoices i{display:grid;width:28px;height:28px;overflow:hidden;border-radius:8px;flex:none}
+#walletChoices i.trust{background:#f5f6ff}
+#walletChoices .trust img{transform:scale(2.55)}
